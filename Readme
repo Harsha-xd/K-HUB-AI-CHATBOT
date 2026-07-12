@@ -1,0 +1,23 @@
+# K-Hub AI Chatbot
+
+An AI-powered chatbot built using React, Express.js, MongoDB Atlas and Groq AI.
+
+## Features
+
+✅ AI Chat
+✅ Conversation History
+✅ New Chat
+✅ Continue Conversations
+✅ Delete Conversations
+✅ Typing Indicator
+✅ Auto Scroll
+✅ Modern Responsive UI
+
+## Tech Stack
+
+React
+Node.js
+Express
+MongoDB Atlas
+Groq API
+Tailwind CSS

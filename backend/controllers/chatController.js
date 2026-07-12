@@ -2,8 +2,9 @@ import axios from "axios";
 import Conversation from "../models/Conversation.js";
 
 export const chatWithAI = async (req, res) => {
+
   try {
-    const { message } = req.body;
+    const { message, conversationId } = req.body;
 
     if (!message) {
       return res.status(400).json({
@@ -31,20 +32,44 @@ export const chatWithAI = async (req, res) => {
       }
     );
 
+
     const aiReply = response.data.choices[0].message.content;
 
-    const conversation = await Conversation.create({
-      messages: [
-        {
-          role: "user",
-          content: message,
-        },
-        {
-          role: "assistant",
-          content: aiReply,
-        },
-      ],
-    });
+
+    let conversation;
+
+    if (conversationId) {
+      conversation = await Conversation.findById(conversationId);
+
+      conversation.messages.push({
+        role: "user",
+        content: message,
+      });
+
+      conversation.messages.push({
+        role: "assistant",
+        content: aiReply,
+      });
+
+    } else {
+        conversation = new Conversation({
+          title: message.length > 40
+          ? message.substring(0, 40) + "..."
+          : message,
+          messages: [
+          {
+            role: "user",
+            content: message,
+          },
+          {
+            role: "assistant",
+            content: aiReply,
+          },
+        ],
+      });
+    }
+
+await conversation.save();
 
     res.status(200).json({
       success: true,
@@ -57,6 +82,52 @@ export const chatWithAI = async (req, res) => {
     res.status(500).json({
       success: false,
       message: "Something went wrong",
+    });
+  }
+};
+
+      export const getConversations = async (req, res) => {
+  try {
+    const conversations = await Conversation.find()
+      .sort({ updatedAt: -1 });
+
+    res.json(conversations);
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      message: "Failed to load conversations",
+    });
+  }
+};
+    export const getConversationById = async (req, res) => {
+    try {
+
+        const conversation =
+            await Conversation.findById(req.params.id);
+
+        res.json(conversation);
+
+    } catch (err) {
+
+        res.status(500).json({
+            message: err.message
+        });
+
+    }
+};
+export const deleteConversation = async (req, res) => {
+  try {
+    await Conversation.findByIdAndDelete(req.params.id);
+
+    res.json({
+      success: true,
+      message: "Conversation deleted",
+    });
+
+  } catch (err) {
+    res.status(500).json({
+      message: err.message,
     });
   }
 };
