@@ -1,23 +1,187 @@
-# K-Hub AI Chatbot
+# 🧠 K-Hub AI Chatbot
 
-An AI-powered chatbot built using React, Express.js, MongoDB Atlas and Groq AI.
+An AI-powered chatbot built using the MERN stack and the Groq API. The application provides an interactive chat experience with persistent conversation history, allowing users to create, continue, and manage AI conversations through a modern and responsive interface.
 
-## Features
+---
 
-✅ AI Chat
-✅ Conversation History
-✅ New Chat
-✅ Continue Conversations
-✅ Delete Conversations
-✅ Typing Indicator
-✅ Auto Scroll
-✅ Modern Responsive UI
+## 🚀 Features
 
-## Tech Stack
+- 💬 AI-powered chatbot using Groq (Llama 3.3 70B Versatile)
+- 📝 Create new conversations
+- 📚 Persistent chat history using MongoDB Atlas
+- 🔄 Continue previous conversations
+- 🗑️ Delete conversations
+- ⚡ Typing indicator
+- 📜 Automatic scroll to latest message
+- 🎨 Modern dark-themed user interface
+- 📱 Responsive layout
+- ⚙️ RESTful API built with Express.js
 
-React
-Node.js
-Express
-MongoDB Atlas
-Groq API
-Tailwind CSS
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+- React.js
+- Tailwind CSS
+- Axios
+
+### Backend
+- Node.js
+- Express.js
+
+### Database
+- MongoDB Atlas
+- Mongoose
+
+### AI Model
+- Groq API
+- Llama 3.3 70B Versatile
+
+---
+
+## 📂 Project Structure
+
+```
+K-HUB-AI-CHATBOT
+│
+├── backend
+│   ├── controllers
+│   ├── models
+│   ├── routes
+│   ├── config
+│   ├── server.js
+│   └── .env
+│
+├── frontend
+│   ├── src
+│   │   ├── components
+│   │   ├── pages
+│   │   ├── api
+│   │   └── App.jsx
+│   └── package.json
+│
+├── README.md
+└── package.json
+```
+
+---
+
+## ⚙️ Installation
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Harsha-xd/K-HUB-AI-CHATBOT.git
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd K-HUB-AI-CHATBOT
+```
+
+### 3. Install Backend Dependencies
+
+```bash
+cd backend
+npm install
+```
+
+### 4. Install Frontend Dependencies
+
+```bash
+cd ../frontend
+npm install
+```
+
+---
+
+## 🔑 Environment Variables
+
+Create a `.env` file inside the **backend** folder.
+
+```env
+PORT=5000
+
+MONGO_URI=Your_MongoDB_Connection_String
+
+GROQ_API_KEY=Your_Groq_API_Key
+```
+
+---
+
+## ▶️ Running the Project
+
+### Start Backend
+
+```bash
+cd backend
+npm start
+```
+
+### Start Frontend
+
+```bash
+cd frontend
+npm run dev
+```
+
+Open:
+
+```
+http://localhost:5173
+```
+
+---
+
+## 📸 Application Features
+
+- AI-powered conversation
+- New Chat
+- Conversation History
+- Continue Existing Conversations
+- Delete Conversations
+- Responsive Sidebar
+- Typing Animation
+- Auto Scroll
+- Modern UI
+
+---
+
+## 📷 Screenshots
+
+> Add screenshots of:
+>
+> - Home Page
+> - Chat Interface
+> - Sidebar with Chat History
+> - AI Conversation
+
+---
+
+## 🔮 Future Enhancements
+
+- Markdown rendering
+- Code syntax highlighting
+- Authentication (Login & Signup)
+- File upload support
+- Voice input
+- Export chat
+- Search conversations
+- Theme switcher
+- Streaming AI responses
+
+---
+
+## 👨‍💻 Author
+
+**Harsha Vardhan**
+
+GitHub: https://github.com/Harsha-xd
+
+---
+
+## 📄 License
+
+This project is developed for educational and learning purposes.
